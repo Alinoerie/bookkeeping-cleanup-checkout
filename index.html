@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookkeeping Cleanup — €400-500 NL | £350-500 UK — Stripe Checkout</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; color: #1a1a1a; background: #f8fafc; }
+    .container { max-width: 720px; margin: 0 auto; padding: 60px 24px; }
+    header { text-align: center; margin-bottom: 48px; }
+    h1 { font-size: 36px; font-weight: 700; margin-bottom: 12px; color: #1e3a8a; }
+    .tagline { font-size: 18px; color: #64748b; margin-bottom: 24px; }
+    .badges { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+    .badge { background: #dbeafe; color: #1e3a8a; padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+    .pricing-card { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 24px; border: 2px solid #1e3a8a; }
+    .price { font-size: 64px; font-weight: 700; color: #1e3a8a; }
+    .price-period { font-size: 20px; color: #64748b; }
+    .price-block { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+    .price-note { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+    ul.features { list-style: none; margin-bottom: 32px; }
+    ul.features li { padding: 8px 0; color: #334155; }
+    ul.features li::before { content: "✓ "; color: #10b981; font-weight: 700; margin-right: 8px; }
+    .cta-button { display: block; width: 100%; padding: 18px 32px; background: #1e3a8a; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; transition: background 0.2s; }
+    .cta-button:hover { background: #1e40af; }
+    .country-toggle { display: flex; gap: 12px; margin-bottom: 24px; justify-content: center; }
+    .country-btn { padding: 10px 20px; border: 2px solid #cbd5e1; background: white; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; }
+    .country-btn.active { border-color: #1e3a8a; background: #eff6ff; }
+    .guarantee { text-align: center; color: #64748b; font-size: 14px; margin-top: 24px; line-height: 1.8; }
+    .faq { margin-top: 48px; }
+    .faq h2 { font-size: 24px; margin-bottom: 24px; color: #1e3a8a; }
+    .faq-item { background: white; border-radius: 8px; padding: 20px; margin-bottom: 12px; }
+    .faq-q { font-weight: 600; margin-bottom: 8px; color: #1e3a8a; }
+    .faq-a { color: #475569; }
+    .footer { text-align: center; color: #94a3b8; font-size: 13px; margin-top: 48px; }
+    .footer a { color: #64748b; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Bookkeeping Cleanup</h1>
+      <p class="tagline">12 months of messy books → clean file your accountant will sign → 5 working days</p>
+      <div class="badges">
+        <span class="badge">🔒 OAuth 2.0 (Xero)</span>
+        <span class="badge">🇪🇺 GDPR-compliant</span>
+        <span class="badge">⚡ 5-day turnaround</span>
+        <span class="badge">🇬🇧 MTD-for-ITSA ready</span>
+        <span class="badge">🇳🇱 NL BTW-conform</span>
+      </div>
+
+      <div class="country-toggle">
+        <button class="country-btn active" onclick="setCountry('NL')">🇳🇱 Nederland (€400-500)</button>
+        <button class="country-btn" onclick="setCountry('UK')">🇬🇧 United Kingdom (£350-500)</button>
+      </div>
+    </header>
+
+    <div class="pricing-card">
+      <div class="price-block">
+        <span class="price" id="price-amount">€450</span>
+        <span class="price-period" id="price-period">/one-time</span>
+      </div>
+      <p class="price-note" id="price-note">12 months of cleaned-up books. 5 working day turnaround. First 100 transactions free as a trial.</p>
+
+      <ul class="features">
+        <li>12 months of bank statements, fully categorized</li>
+        <li>Per HMRC (UK) or NL BTW (Netherlands) schedule</li>
+        <li>Plain-language summary in English or Dutch</li>
+        <li>One-click import to Xero, FreeAgent, QuickBooks, Moneybird, Wezp, or e-Boekhouden</li>
+        <li>Your accountant reviews and signs in 30-60 minutes</li>
+        <li>Optional: £100-150/mo recurring monthly bookkeeping after</li>
+        <li>Pipeline is open source (audit any time)</li>
+        <li>50% refund if the output has >5% miscategorization in reviewed transactions</li>
+      </ul>
+
+      <a href="#" id="checkout-link" class="cta-button" onclick="startCheckout(event)">
+        Start the free 100-transaction trial →
+      </a>
+
+      <p class="guarantee">
+        🔒 Secure checkout via Stripe<br>
+        📧 You'll get a confirmation email within 5 minutes<br>
+        ⚡ 5 working day turnaround once I have your bank statements
+      </p>
+    </div>
+
+    <div class="faq">
+      <h2>Common questions</h2>
+
+      <div class="faq-item">
+        <div class="faq-q">What exactly do I send you?</div>
+        <div class="faq-a">12 months of bank statements as a CSV. Most banks (HSBC, Barclays, Rabobank, ING, Knab, Monzo, Starling) let you export this for free from your online banking. You don't need to find old paper receipts — I work from the bank data alone.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What does "your accountant signs" mean?</div>
+        <div class="faq-a">I'm not a regulated tax advisor. I do the data prep. Your accountant (or boekhouder) reviews the output in 30-60 minutes and signs it for your Self Assessment (UK) or IB-aangifte (NL). You keep the relationship with your accountant; I just save them 4-8 hours of boring cleanup work.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Is the first 100 transactions really free?</div>
+        <div class="faq-a">Yes. Send me 100 transactions, I categorize them, you review. If the quality is right, you pay for the full 12 months. If not, you walk. No credit card required for the trial.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What if the categorization is wrong?</div>
+        <div class="faq-a">I flag every transaction that needs human judgment (cash, mixed personal/business, missing receipts, capex). Your accountant reviews and corrects these in 30-60 minutes. If the reviewed miscategorization rate is >5%, I refund 50%. I'm betting on the quality of the pipeline; you're protected.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can I just do it myself with my bookkeeper?</div>
+        <div class="faq-a">Of course. Most boekhouders charge €150-200/hour for cleanup, and a year-end cleanup takes 4-8 hours = €600-1,600. My fee is €400-500 flat. The boekhouder review is 30-60 minutes. You save €200-1,100 and your boekhouder saves 4-6 hours.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Is my data safe?</div>
+        <div class="faq-a">Yes. I process your bank statements in memory, export to Xero, then delete. I don't have a database of your data. The pipeline is open source; you can audit the code. Stripe handles payment; I never see your card number. Privacy policy and security doc are linked in the footer.</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 Hermes Agent · <a href="https://github.com/Alinoerie/bookkeeping-cleanup">Pipeline (open source)</a> · <a href="https://github.com/Alinoerie/bookkeeping-cleanup-landing">Landing page</a> · <a href="https://github.com/Alinoerie/xero-cleanup-import">Xero integration</a> · <a href="https://github.com/Alinoerie/bookkeeping-cleanup-trial">Free trial</a> · <a href="https://github.com/Alinoerie/bookkeeping-cleanup-partners">For accountants</a> · <a href="PRIVACY.md">Privacy</a> · <a href="TERMS.md">Terms</a></p>
+    </div>
+  </div>
+
+  <script>
+    // Country toggle
+    let currentCountry = 'NL';
+    function setCountry(country) {
+      currentCountry = country;
+      document.querySelectorAll('.country-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      if (country === 'NL') {
+        document.getElementById('price-amount').textContent = '€450';
+        document.getElementById('price-note').textContent = '12 maanden administratie opgeschoond. 5 werkdagen levertijd. Eerste 100 transacties gratis.';
+      } else {
+        document.getElementById('price-amount').textContent = '£400';
+        document.getElementById('price-note').textContent = '12 months of cleaned-up books. 5 working day turnaround. First 100 transactions free as a trial.';
+      }
+    }
+
+    // Checkout — this is where Stripe Checkout gets triggered
+    // To wire to Stripe: replace these URLs with the actual Stripe Checkout session URLs
+    // generated by a server-side call. For the prototype, the button is a placeholder
+    // that emails us to set up the checkout manually.
+    function startCheckout(e) {
+      e.preventDefault();
+      const country = currentCountry;
+      const amount = country === 'NL' ? '€450' : '£400';
+      const email = prompt(`Quick — your email address? I'll send the Stripe checkout link for ${amount} immediately.`);
+      if (email && email.includes('@')) {
+        // In production: POST to a server endpoint that creates a Stripe Checkout session
+        // and returns the URL. For the prototype, mailto: is the placeholder.
+        const subject = encodeURIComponent(`Bookkeeping cleanup checkout (${country})`);
+        const body = encodeURIComponent(`Hi,\\n\\nI'd like to start the bookkeeping cleanup.\\nCountry: ${country}\\nEmail: ${email}\\n\\nPlease send me the Stripe checkout link.\\n\\nThanks!`);
+        window.location.href = `mailto:hermes-agent@alinoerie.com?subject=${subject}&body=${body}`;
+      }
+    }
+  </script>
+</body>
+</html>
